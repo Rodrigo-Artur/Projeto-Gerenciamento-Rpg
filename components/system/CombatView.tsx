@@ -1,5 +1,7 @@
 "use client";
 
+import { AnimatedNumber } from "@/components/motion/animated-number";
+import { AnimatedProgress } from "@/components/motion/animated-progress";
 import { ResourceGauge } from "@/components/ui/resource-gauge";
 
 import { ChevronRight, Dices, Heart, Plus, RotateCcw, Shield, Swords, Trash2, Zap } from "lucide-react";
@@ -132,11 +134,9 @@ function CombatTracker({ combat, data, action }: { combat: CombatState; data: Ru
         <div className="min-w-0 flex-1">
           <div className="mb-2 flex items-center justify-between gap-2 text-xs">
             <span className="font-semibold text-muted-foreground">Pontos de Vida</span>
-            <span className="font-mono tabular-nums text-foreground">{participant.hpCurrent} / {participant.hpMax}</span>
+            <span className="font-mono tabular-nums text-foreground"><AnimatedNumber value={participant.hpCurrent} /> / {participant.hpMax}</span>
           </div>
-          <div className="h-2 overflow-hidden rounded-full bg-secondary">
-            <div className={`h-full transition-[width] duration-200 motion-reduce:transition-none ${hpPercent <= 25 ? "bg-destructive" : hpPercent <= 50 ? "bg-[var(--mdm-warning)]" : "bg-[var(--mdm-green)]"}`} style={{ width: `${hpPercent}%` }} />
-          </div>
+          <AnimatedProgress percent={hpPercent} />
         </div>
       </div>
       <div className="mt-4 grid gap-3 xl:grid-cols-4">

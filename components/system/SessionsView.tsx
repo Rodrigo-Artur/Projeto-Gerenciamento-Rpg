@@ -4,6 +4,7 @@ import { Eye, EyeOff, LayoutGrid, Link2, List, NotebookPen, Plus, Save, Star, Tr
 import { useMemo, useState } from "react";
 
 import { useDebouncedAutosave } from "@/hooks/useDebouncedAutosave";
+import { AnimatedTabs } from "@/components/motion/animated-tabs";
 import { WorkspaceEmpty } from "@/components/ui/workspace-empty";
 import { WorkspaceListEmpty } from "@/components/ui/workspace-feedback";
 import dynamic from "next/dynamic";
@@ -50,7 +51,13 @@ export function SessionsView({ data, action, onOpened, focusId, focusType, canEd
   async function createSession() { const item: SessionPlan = { id: `session-${Date.now()}`, title: `Sessão ${data.sessions.length + 1}`, summary: "Objetivo principal da sessão.", scenes: ["Cena de abertura"], linkedRefs: [], linkedItems: [], notes: ["Gancho final"], status: "planned", sessionNumber: data.sessions.length + 1, visibility: "master" }; await action({ action: "upsert-session", tableId: data.activeTableId, item }); setMode("sessions"); setSelectedId(item.id); onOpened("session", item.id, item.title); }
   async function createNote() { const item: TableNote = { id: `note-${Date.now()}`, title: "Nova anotação", content: "Escreva pistas, segredos e pendências.", isPrivate: true, favorite: false, tags: [], visibility: "master" }; await action({ action: "upsert-note", tableId: data.activeTableId, item }); setMode("notes"); setSelectedId(item.id); onOpened("note", item.id, item.title); }
 
-  return <div className="mdm-module workspace-list-detail workspace-list-detail--330 grid h-full min-h-0 overflow-hidden"><aside className="mdm-list-pane mdm-scroll-area overflow-y-auto border-r border-border bg-card/60 p-4"><div className="grid grid-cols-2 gap-2 rounded-lg border border-border bg-background p-1"><button onClick={() => { setMode("sessions"); const first = data.sessions[0]; if (first) { setSelectedId(first.id); onOpened("session", first.id, first.title); } else setSelectedId(""); }} className={`rounded-md px-3 py-2 text-sm ${mode === "sessions" ? "bg-primary text-primary-foreground" : "text-muted-foreground"}`}>Sessões</button><button onClick={() => { setMode("notes"); const first = data.notes[0]; if (first) { setSelectedId(first.id); onOpened("note", first.id, first.title); } else setSelectedId(""); }} className={`rounded-md px-3 py-2 text-sm ${mode === "notes" ? "bg-primary text-primary-foreground" : "text-muted-foreground"}`}>Notas</button></div>{mode === "sessions" && <button
+  return <div className="mdm-module workspace-list-detail workspace-list-detail--330 grid h-full min-h-0 overflow-hidden"><aside className="mdm-list-pane mdm-scroll-area overflow-y-auto border-r border-border bg-card/60 p-4"><AnimatedTabs<"sessions" | "notes"> value={mode} label="Tipo de registro" options={[
+        { value: "sessions", label: "Sessões" }, { value: "notes", label: "Notas" },
+      ]} onChange={(next) => {
+        setMode(next);
+        if (next === "sessions") { const first = data.sessions[0]; if (first) { setSelectedId(first.id); onOpened("session", first.id, first.title); } else setSelectedId(""); }
+        else { const first = data.notes[0]; if (first) { setSelectedId(first.id); onOpened("note", first.id, first.title); } else setSelectedId(""); }
+      }} />{mode === "sessions" && <button
         type="button"
         aria-pressed={boardOpen}
         onClick={() => setBoardOpen((previous) => !previous)}

@@ -291,3 +291,29 @@ button:disabled { cursor: not-allowed; }
     border-bottom: 0;
   }
 }
+
+/* Mesa Motion System — cosmetic loading and combat feedback. */
+.mdm-skeleton-shimmer {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.mdm-skeleton-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 25%, var(--foreground) 50%, transparent 75%);
+  opacity: 0.065;
+  transform: translateX(-100%);
+  animation: mdm-shimmer 1.7s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes mdm-shimmer {
+  to { transform: translateX(100%); }
+}
+.mdm-progress-fill { transition: transform 240ms ease-out; }
+.mdm-progress-trail { transition: transform 420ms ease-out 180ms; }
+@media (prefers-reduced-motion: reduce) {
+  .mdm-skeleton-shimmer::after { animation: none; opacity: 0; }
+  .mdm-progress-fill, .mdm-progress-trail { transition: none; }
+}
