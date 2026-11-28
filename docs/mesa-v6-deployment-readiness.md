@@ -67,3 +67,12 @@ Resultados verificados: API sem sessão HTTP 401; criação de contas, autentica
 **Atenção à montagem de scripts no Docker:** o usuário da imagem é UID 10001 (sem root). Diretórios montados com permissão `0700` e arquivos `0600` pertencentes a outro usuário não podem ser lidos por esse UID. O primeiro teste identificou esse problema. Para usar `grant-legacy-owner.mjs` em ambiente isolado, monte scripts administrativos sem segredos com permissões de leitura adequadas (ex.: diretório `0755` e scripts `0644`) e execute o comando como o usuário da aplicação, não como root, para não deixar arquivos SQLite/WAL pertencendo ao root.
 
 A imagem de preview não deve ser confundida com `mooniserver/mesa-do-mestre:local` em produção. A aplicação pública continua executando a imagem antiga.
+
+
+## Revalidação em 24/11/2026
+
+O relatório de estado acima foi escrito antes da publicação do Kanban v6.0.1 e não deve ser lido como estado atual de produção. Conforme estado informado e inspecionado nesta sessão: produção é reportada como `mooniserver/mesa-do-mestre:v6.0.1-ui`, saudável; o repositório está em `main` no commit `a8652a6bc711e9ea0bc9260d33e8dbfd1807d025`; os smoke tests foram executados em container temporário isolado. Esta sessão não conectou ao domínio nem inspecionou o volume de produção. A validação visual do Kanban permanece pendente.
+
+A documentação de autenticação continua válida no ponto central: controle de campanhas, recuperação/verificação de conta e revisão integral de permissões são requisitos antes de abrir acesso público. Manter Cloudflare Access. Ver plano 6.1 em `mesa-v6.1-architecture-plan.md` e backlog em `TASKS.md`.
+
+**Cuidado operacional observado nesta sessão:** `git status` mostrou arquivos de infraestrutura não rastreados no clone do servidor (`.dockerignore`, `Dockerfile`, `compose.yaml`, cópias de compose e `ops/`). Foram preservados. Antes de qualquer pull, checkout ou limpeza, inspecionar a origem desses arquivos e nunca removê-los como “lixo” sem decisão explícita.

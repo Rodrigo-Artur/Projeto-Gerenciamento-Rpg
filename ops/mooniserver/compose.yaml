@@ -1,0 +1,25 @@
+name: mooniserver-cloudflare
+services:
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: mooniserver-tunnel
+    restart: unless-stopped
+    user: "1000:1000"
+    command: tunnel --no-autoupdate run --token-file /etc/cloudflared/tunnel-token
+    volumes:
+      - /home/mooniserver/.config/cloudflared/tunnel-token:/etc/cloudflared/tunnel-token:ro
+    networks:
+      - mesa
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+networks:
+  mesa:
+    external: true
+    name: mooniserver-mesa_default
