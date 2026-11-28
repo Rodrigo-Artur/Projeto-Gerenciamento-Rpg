@@ -1,0 +1,15 @@
+const assert=require('node:assert/strict');
+const {authDb}=require('./authDatabase');
+const {createCampaign,listOwnedCampaigns}=require('./campaignDatabase');
+const db=authDb();
+const insert=db.prepare('INSERT INTO auth_users(id,email,display_name) VALUES (?,?,?)');
+insert.run('qa-a','a@invalid.example','A');
+insert.run('qa-b','b@invalid.example','B');
+const a=createCampaign('qa-a','Campanha A','');
+const b=createCampaign('qa-b','Campanha B','');
+assert.deepEqual(listOwnedCampaigns('qa-a'),[a]);
+assert.deepEqual(listOwnedCampaigns('qa-b'),[b]);
+assert.deepEqual(listOwnedCampaigns('qa-c'),[]);
+assert.throws(()=>createCampaign('qa-c','Sem conta',''),{code:'SQLITE_CONSTRAINT_FOREIGNKEY'});
+assert.equal(db.pragma('integrity_check',{simple:true}),'ok');
+console.log('PASS: campanha por conta, chave estrangeira e integridade SQLite');

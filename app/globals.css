@@ -165,6 +165,12 @@ button:disabled { cursor: not-allowed; }
   filter: saturate(0.45);
 }
 
+.workspace-readonly .session-board-toggle {
+  pointer-events: auto;
+  opacity: 1;
+  filter: none;
+}
+
 .workspace-readonly .form-label { color: rgb(82 82 91); }
 
 /* No modo "Editar item", apenas o editor marcado volta a se comportar como formulário. */

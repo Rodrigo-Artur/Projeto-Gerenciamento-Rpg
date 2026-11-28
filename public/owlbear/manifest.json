@@ -1,0 +1,1 @@
+{"name":"Mesa do Mestre — Recursos","version":"0.1.0","manifest_version":1,"description":"Vincule um recurso compartilhado da campanha ao token selecionado.","icon":"/icon.svg","action":{"title":"Recursos da mesa","icon":"/icon.svg","popover":"/index.html","width":360,"height":340}}
